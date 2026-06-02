@@ -1,0 +1,7 @@
+package br.com.dio.budgeting.domain;
+
+public enum Category {
+    GROCERIES,
+    PHARMA,
+    AUTO
+}
