@@ -3,6 +3,8 @@ package br.com.dio.budgeting.application;
 import br.com.dio.budgeting.application.output.TransactionOutput;
 import br.com.dio.budgeting.domain.Category;
 import br.com.dio.budgeting.domain.TransactionRepository;
+import org.springframework.ai.tool.annotation.Tool;
+import org.springframework.ai.tool.annotation.ToolParam;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,7 +17,8 @@ public class ListTransactionsByCategoryUseCase {
         this.repository = repository;
     }
 
-    public List<TransactionOutput> execute(Category category) {
+    @Tool(name = "list-transactions-by-category", description = "Lista transações financeiras por categoria")
+    public List<TransactionOutput> execute(@ToolParam(description = "Categoria de uma transação") Category category) {
         return repository.findAllByCategory(category)
                 .stream()
                 .map(TransactionOutput::from)
